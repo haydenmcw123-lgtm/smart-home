@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Smart Home</title>
+<meta name="description" content="Hayden HQ light controls.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Smart Home">
+<meta name="theme-color" content="#7b1e34">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<div class="app">
+  <header class="nav">
+    <b>Smart Home</b>
+    <span class="navsub">Hayden HQ</span>
+  </header>
+  <main>
+    <h1>Lights</h1>
+    <p class="sub" id="status" role="status" aria-live="polite">Loading…</p>
+
+    <section id="gate" hidden>
+      <div class="card">
+        <h2>Enter your passcode</h2>
+        <p class="note">Saved on this device only. You only need to do this once per device.</p>
+        <form id="gate-form" class="quick">
+          <input id="gate-code" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode" required>
+          <button>Unlock</button>
+        </form>
+        <p class="note err" id="gate-msg" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="home" hidden>
+      <div class="card master">
+        <div class="masterbtns">
+          <button type="button" class="big on" id="all-on">All on</button>
+          <button type="button" class="big off" id="all-off">All off</button>
+        </div>
+        <button type="button" class="mini" id="refresh">Refresh status</button>
+      </div>
+
+      <div class="card" id="scenes-card" hidden>
+        <h2>Scenes</h2>
+        <div class="scenes" id="scenes"></div>
+      </div>
+
+      <div class="rooms" id="rooms"></div>
+
+      <p class="note">Changes go straight to your lights and take a second or two. If one fails, it switches back and says why.</p>
+      <button type="button" class="link" id="forget">Forget this device</button>
+    </section>
+  </main>
+</div>
+<script src="app.js?v=3"></script>
+</body>
+</html>

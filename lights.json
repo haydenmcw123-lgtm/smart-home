@@ -1,0 +1,50 @@
+{
+  "workerUrl": "https://smart-home.smart-home-worker.workers.dev",
+  "testDevice": "Bed Lamp",
+  "rooms": ["Living Room", "Girls Living Room", "Bedroom"],
+  "devices": [
+    { "name": "Couch Lamp", "sku": "H6008", "id": "20:0D:D4:AD:FC:7C:50:62", "room": "Living Room" },
+    { "name": "Lamp", "sku": "H6008", "id": "B2:FA:60:74:F4:06:9F:3E", "room": "Living Room" },
+    { "name": "Living TV Backlight", "sku": "H605C", "id": "4C:8A:D0:03:C4:86:1F:2B", "room": "Living Room" },
+    { "name": "Ceiling Light", "sku": "H600A", "id": "74:49:D0:C9:07:26:DD:F8", "room": "Living Room" },
+    { "name": "Right Couch", "sku": "H6008", "id": "13:EC:D4:AD:FC:7C:4B:5C", "room": "Girls Living Room" },
+    { "name": "Left Couch", "sku": "H6004", "id": "35:7C:98:17:3C:2E:8E:76", "room": "Girls Living Room" },
+    { "name": "Bed Lamp", "sku": "H6008", "id": "32:2D:60:74:F4:05:C1:FC", "room": "Bedroom" },
+    { "name": "Fan Bulb", "sku": "H6004", "id": "43:09:98:17:3C:27:9F:B4", "room": "Bedroom" },
+    { "name": "Fan Bulb 2", "sku": "H6004", "id": "01:12:98:17:3C:2E:C5:18", "room": "Bedroom" },
+    { "name": "Fan Bulb 3", "sku": "H6004", "id": "C6:4F:98:17:3C:2E:D8:BC", "room": "Bedroom" }
+  ],
+  "quickColors": [
+    { "name": "Warm white", "kelvin": 2700, "swatch": "#ffc98a" },
+    { "name": "Cool white", "kelvin": 6500, "swatch": "#eef3ff" },
+    { "name": "Red", "rgb": "#ff0000" },
+    { "name": "Green", "rgb": "#00ff00" },
+    { "name": "Blue", "rgb": "#0000ff" },
+    { "name": "Crimson", "rgb": "#dc143c" },
+    { "name": "Purple", "rgb": "#8a2be2" }
+  ],
+  "scenes": [
+    {
+      "name": "Movie",
+      "others": "off",
+      "set": [
+        { "devices": ["Living TV Backlight"], "brightness": 10, "rgb": "#0000ff" },
+        { "devices": ["Couch Lamp", "Right Couch", "Left Couch"], "brightness": 15, "kelvin": 2700 }
+      ]
+    },
+    {
+      "name": "Focus",
+      "others": "off",
+      "set": [
+        { "devices": ["Ceiling Light", "Fan Bulb", "Fan Bulb 2", "Fan Bulb 3"], "brightness": 100, "kelvin": 6500 }
+      ]
+    },
+    { "name": "Game Day", "set": [{ "devices": "all", "brightness": 100, "rgb": "#dc143c" }] },
+    { "name": "Chill", "set": [{ "devices": "all", "brightness": 40, "kelvin": 2700 }] },
+    {
+      "name": "Bedtime",
+      "others": "off",
+      "set": [{ "devices": ["Bed Lamp"], "brightness": 10, "kelvin": 2700 }]
+    }
+  ]
+}

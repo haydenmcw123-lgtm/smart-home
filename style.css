@@ -1,0 +1,74 @@
+/* Matches Hayden HQ: white cards, burgundy nav and buttons, Inter, 18px cards, pill chips. */
+:root{color-scheme:light;--ink:#241418;--mut:#6f5a60;--wine:#7b1e34;--wine2:#4a0d1d;--line:#7b1e341a;--red:#b3261e;--font:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.45 var(--font);color:var(--ink);background:#fbf8f8;min-height:100vh;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 30% at 15% 90%,#7b1e3412,transparent),radial-gradient(40% 30% at 90% 5%,#7b1e340d,transparent)}
+[hidden]{display:none!important}
+button,input{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.app{max-width:720px;margin:auto;display:grid;gap:12px}
+.nav{background:linear-gradient(170deg,#8f2a42f2,#4a0d1df2);border-radius:22px;padding:14px 18px;color:#fff;display:flex;align-items:baseline;justify-content:space-between;box-shadow:0 18px 40px #4a0d1d40}
+.nav{gap:12px}.nav b{font-size:17px;white-space:nowrap}.navsub{font-size:13px;opacity:.8;text-align:right}
+main{background:#ffffffb3;border:1px solid var(--line);border-radius:26px;padding:16px}
+h1{margin:0;font-size:26px}h2{font-size:15px;margin:0 0 10px}
+.sub{color:var(--mut);margin:4px 0 14px;min-height:1.45em}
+.sub.bad{color:var(--red);font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px #4a0d1d0d,0 8px 24px #4a0d1d12;margin-bottom:12px}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}.err{color:var(--red);font-weight:600}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.quick input{flex:1 1 160px;padding:12px;border-radius:12px;border:1px solid #7b1e3426;font-size:16px;min-height:48px}
+.quick button{background:linear-gradient(150deg,#8f2a42,#5a1426);color:#fff;border:0;border-radius:12px;padding:0 20px;min-height:48px;font-weight:600}
+.mini{border:1px solid #7b1e3426;background:#fff;color:var(--wine);border-radius:99px;padding:10px 16px;font-size:14px;font-weight:600;min-height:44px}
+.link{background:none;border:0;color:var(--wine);text-decoration:underline;padding:12px 0;min-height:44px}
+button:active:not(:disabled){transform:scale(.96)}button{transition:transform .2s,background-color .2s}
+button:disabled{opacity:.5;cursor:default}
+
+/* master */
+.masterbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.big{border:0;border-radius:16px;min-height:64px;font-size:18px;font-weight:700}
+.big.on{background:linear-gradient(150deg,#8f2a42,#4a0d1d);color:#fff}
+.big.off{background:#fff;color:var(--wine);border:1.5px solid #7b1e3440}
+
+/* scenes */
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.scenes button{min-height:52px;border-radius:14px;border:1px solid #7b1e3426;background:#fff;color:var(--ink);font-weight:600}
+.scenes button[aria-busy=true]{background:var(--wine);color:#fff}
+
+/* rooms and lights */
+.roomhead{display:flex;align-items:center;gap:12px}
+.roomhead h2{flex:1;margin:0;font-size:17px}
+.roomctl{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:12px;align-items:center;margin:12px 0 4px}
+.light{border-top:1px solid #7b1e3417;padding:6px 0}
+.lighthead{display:flex;align-items:center;gap:10px;min-height:52px}
+.lighthead .name{flex:1;background:none;border:0;text-align:left;padding:8px 0;color:var(--ink);display:flex;align-items:center;gap:10px;min-height:44px}
+.lighthead .name small{display:block;color:var(--mut);font-size:12px}
+.chev{margin-left:auto;padding:0 6px;font-size:20px;color:var(--mut);transition:transform .2s}.light.open .chev{transform:rotate(90deg)}
+.dot{flex:0 0 14px;height:14px;border-radius:50%;border:1px solid #0000001f;background:#eee}
+.panel{padding:4px 0 10px}
+.light.offline .name{opacity:.55}
+
+/* switch */
+.switch{flex:0 0 auto;width:56px;height:34px;border-radius:99px;border:0;background:#e6dcdf;position:relative;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0000002e;transition:transform .2s}
+.switch[aria-checked=true]{background:var(--wine)}.switch[aria-checked=true]::after{transform:translateX(22px)}
+.switch[aria-checked=mixed]{background:#c9788a}.switch[aria-checked=mixed]::after{transform:translateX(11px)}
+
+/* slider + colour */
+.range{display:flex;align-items:center;gap:10px}
+.range input{flex:1;height:44px;accent-color:var(--wine)}
+.range output{width:42px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+input[type=color]{width:52px;height:44px;border:1px solid #7b1e3426;border-radius:12px;background:#fff;padding:4px}
+.lightctl{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{display:flex;align-items:center;gap:6px;border:1px solid #7b1e3426;background:#fff;border-radius:99px;padding:8px 12px;min-height:44px;color:var(--ink);font-size:14px}
+.chips i{width:14px;height:14px;border-radius:50%;border:1px solid #0000001f}
+
+@media(min-width:760px){
+  body{padding-top:24px}
+  .rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .rooms .card{margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,15 @@
+name = "smart-home"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Secrets (set with `npx.cmd wrangler secret put`, never written here):
+#   GOVEE_API_KEY, HQ_PASSCODE
+
+# Basic rate limiting: one shared counter, at most 60 requests per minute in total.
+[[durable_objects.bindings]]
+name = "RATE"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
